@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<propelProject>
+    <builder-resource>
+        <socProject sbxfile="./propelbld_soc_primary_gsrd/soc_primary_gsrd.sbx"/>
+        <verifyProject sbxfile="./verification/soc_primary_gsrd_v.sbx"/>
+        <ConstraintFile>./soc_primary_gsrd.pdc</ConstraintFile>
+        <AddResources>
+            <AddResource SoC="True">./src/constraints</AddResource>
+        </AddResources>
+    </builder-resource>
+    <builderInfo version="2026.1"/>
+</propelProject>

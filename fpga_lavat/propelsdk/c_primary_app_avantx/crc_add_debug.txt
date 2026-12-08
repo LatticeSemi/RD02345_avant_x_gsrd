@@ -1,0 +1,16 @@
+# srec_cat command file to add the CRC and produce application file to be flashed
+# Usage: srec_cat @filename
+
+#first: create CRC checksum
+..\Debug\c_primary_app_avantx.bin -Binary
+-fill 0xFF 0x0000 0x40000          # fill code area with 0xff
+-crop 0x0000 0x3fffe               # just keep code area for CRC calculation below 
+-CRC16_Big_Endian 0x3fffe -CCITT   # calculate big endian CCITT CRC16 at given address.
+-crop 0x3fffe 0x40000              # keep the CRC itself
+
+#second: add application file
+..\Debug\c_primary_app_avantx.bin -Binary
+-fill 0xFF 0x0000 0x3fffe          # fill code area with 0xff
+
+# generate a Binary file
+-o ..\Debug\c_primary_app_avantxcrc.bin -Binary

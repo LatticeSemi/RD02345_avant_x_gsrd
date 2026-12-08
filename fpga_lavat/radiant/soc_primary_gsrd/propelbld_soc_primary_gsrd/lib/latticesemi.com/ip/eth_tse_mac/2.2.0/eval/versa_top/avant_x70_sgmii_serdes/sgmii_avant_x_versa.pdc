@@ -1,0 +1,62 @@
+create_clock -name {refclkp_q0_i} -period 6.4 [get_ports pad_refclkn_i]
+create_clock -name {refclkn_q0_i} -period 6.4 [get_ports pad_refclkp_i]
+create_clock -name {usr_clk_o} -period 8 [get_nets usr_clk_o]
+create_clock -name {clk_125mhz} -period 8 [get_pins u_pll_fip/lscc_pll_inst/gen_ext_outclkdiv.u_pll.PLLC_MODE_inst/CLKOP]
+create_clock -name {psc_rx_clk_o} -period 8 [get_pins */mac_phy_top_inst/genblk1.genblk1.u_lscc_mpphy_gbe/u_mpphy_tse/lscc_mpphy_inst/MPPHYX4_MPQ6_merge/RXOUTGCLK_L0]
+create_clock -name {pcs_tx_clk_o} -period 8 [get_pins */mac_phy_top_inst/genblk1.genblk1.u_lscc_mpphy_gbe/u_mpphy_tse/lscc_mpphy_inst/MPPHYX4_MPQ6_merge/TXOUTGCLK_PLL0]
+create_clock -name {mpphy_clk_o} -period 8 [get_nets */mac_phy_top_inst/genblk1.genblk1.u_lscc_mpphy_gbe/mpphy_rx_gclk*]
+#7 SEGEMENT LED
+ldc_set_location -site {R19} [get_ports svnseg_en_dig1]
+ldc_set_location -site {R18} [get_ports svnseg_en_dig2]
+ldc_set_location -site {R14} [get_ports svnseg_en_dig3]
+## WRIO13_0A F_K_DIG1
+ldc_set_location -site {T18} [get_ports svnseg_a_o]
+## WRIO13_2A SEG_A
+ldc_set_location -site {T19} [get_ports svnseg_b_o]
+## WRIO13_2B SEG_B
+ldc_set_location -site {T15} [get_ports svnseg_c_o]
+## WRIO13_3A SEG_C
+ldc_set_location -site {U16} [get_ports svnseg_d_o]
+## WRIO13_4A SEG_D
+ldc_set_location -site {U17} [get_ports svnseg_e_o]
+## WRIO13_4B SEG_E
+ldc_set_location -site {W14} [get_ports svnseg_f_o]
+## WRIO13_5A SEG_F
+ldc_set_location -site {V14} [get_ports svnseg_g_o]
+## WRIO13_5B SEG_G
+ldc_set_location -site {R15} [get_ports dummy]
+#General purpose push botton; SW12
+ldc_set_location -site {V16} [get_ports reset_n_i_pad]
+#General purpose push botton; SW13
+ldc_set_location -site {V15} [get_ports pause_gen_i]
+#General purpose push botton; SW14
+ldc_set_location -site {T13} [get_ports patgen_mode_i]
+#DIP Switch; DIP_SW_1
+ldc_set_location -site {AE29} [get_ports start_patgen_i]
+#DIP Switch; DIP_SW_3
+ldc_set_location -site {AC27} [get_ports speed_config_0]
+#DIP Switch; DIP_SW_4
+ldc_set_location -site {AA32} [get_ports speed_config_1]
+## DIP_SW_1
+ldc_set_sysconfig {CONFIGIO_VOLTAGE_BANK1=1.8 CONFIGIO_VOLTAGE_BANK2=3.3}
+set_clock_groups -group [get_clocks clk_125mhz] -group [get_clocks refclkp_q0_i] -group [get_clocks refclkn_q0_i] -group [get_clocks pcs_tx_clk_o] -group [get_clocks psc_rx_clk_o] -group [get_clocks mpphy_clk_o] -group [get_clocks sysbus_clk_i] -group [get_clocks usr_clk_o] -asynchronous
+set_false_path -from [get_ports reset_n_i_pad]
+set_false_path -from [get_nets *reset*]
+set_false_path -from [get_nets -hierarchical *reset*]
+set_false_path -from [get_ports speed_config_*]
+set_false_path -from [get_cells {SPEED_MODE_*[*]}]
+set_false_path -from [get_clocks */*/clkout_testclk_o*]
+set_false_path -to [get_ports svnseg_*]
+set_false_path -to [get_nets svnseg_*]
+set_false_path -to [get_cells u_traffic_genchk/compare*]
+set_false_path -from [get_cells u_traffic_genchk/*rand_pkt_len*]
+set_false_path -to [get_cells u_traffic_genchk/*rand_pkt_len*]
+set_false_path -from [get_cells {u_traffic_genchk/*lfsr_*[*]}]
+#PLL false path
+ldc_set_attribute {USE_PRIMARY=FALSE} [get_nets u_pll_fip/lscc_pll_inst/clkout_testclk_o*]
+set_false_path -to [get_pins -hierarchical u_pll_fip/lscc_pll_inst/gen_ext_outclkdiv.u_pll.PLLC_MODE_inst/RESET]
+set_false_path -to [get_pins -hierarchical lscc_pll_inst/u_pll_init_bw/gen_bw_init.u_rst_n_sync/sync_reg*/CD]
+set_false_path -to [get_pins -hierarchical lscc_pll_inst/u_pll_init_bw/gen_bw_init.u_lock_sync/sync_reg*/D]
+set_false_path -from [get_pins u_pll_fip/lscc_pll_inst/u_pll_init_bw/gen_bw_init.en_usr_lmmi*/Q]
+set_false_path -from [get_clocks u_pll_fip/lscc_pll_inst/clkout_testclk_o]
+set_clock_uncertainty 0.025 [get_clocks clk_125mhz]

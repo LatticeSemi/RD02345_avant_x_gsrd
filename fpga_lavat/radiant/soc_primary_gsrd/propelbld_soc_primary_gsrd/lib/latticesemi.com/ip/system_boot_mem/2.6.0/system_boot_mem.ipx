@@ -1,0 +1,20 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="ap6a00b" date="2026 10 29 16:39:42" device="LAV-AT-X70" device_int="ap6a400c" display_module="System Memory" display_vendor="latticesemi.com" family="LAV-AT" gen_platform="Propel" gen_platform_version="2026.1.0.2606162255" generator="ipgen" library="ip" module="system_memory" name="system_boot_mem" operation="Industrial" package="LFG1156" package_int="LFG1156" partnumber="LAV-AT-X70-3LFG1156I" source_format="Verilog" speed="3" speed_int="3" vendor="latticesemi.com" version="2.6.0">
+ <Package>
+  <File modified="2026 10 29 16:39:38" name="rtl/system_boot_mem_bb.v" type="black_box_verilog"/>
+  <File modified="2026 10 29 16:39:38" name="system_boot_mem.cfg" type="cfg"/>
+  <File modified="2026 10 29 16:39:38" name="misc/system_boot_mem_tmpl.v" type="template_verilog"/>
+  <File modified="2026 10 29 16:39:38" name="misc/system_boot_mem_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 10 29 16:39:41" name="rtl/system_boot_mem.v" type="top_level_verilog"/>
+  <File modified="2026 10 29 16:39:42" name="constraints/constraint.sdc" stage="lse:all,synplify:all" type="tcl_constraints"/>
+  <File modified="2026 10 29 16:39:42" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 10 29 16:39:42" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 10 29 16:39:42" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 10 29 16:39:42" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2026 04 21 02:26:39" name="testbench/lscc_ahblmem_manager.v" type="testbench_verilog"/>
+  <File modified="2025 11 12 06:34:45" name="testbench/lscc_aximem_manager.v" type="testbench_verilog"/>
+  <File modified="2023 03 16 02:51:14" name="testbench/lscc_data_checker.v" type="testbench_verilog"/>
+  <File modified="2020 08 19 08:03:38" name="testbench/lscc_fifo_master.v" type="testbench_verilog"/>
+  <File modified="2026 04 21 02:26:39" name="testbench/tb_top.v" type="testbench_verilog"/>
+ </Package>
+</RadiantModule>

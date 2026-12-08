@@ -1,0 +1,31 @@
+set device "LAV-AT-X70"
+set device_int "ap6a400c"
+set package "LFG1156"
+set package_int "LFG1156"
+set speed "3"
+set speed_int "3"
+set operation "Industrial"
+set family "LAV-AT"
+set architecture "ap6a00b"
+set partnumber "LAV-AT-X70-3LFG1156I"
+set WRAPPER_INST "lscc_osc_inst"
+set USER_CLK_DIVIDEND 320
+set CLK_DIV_DEC 32
+set CLK_DIV "32"
+set FAMILY "LAV-AT"
+set DEVICE "LAV-AT-X70"
+
+
+
+if {$USER_CLK_DIVIDEND == 400} {
+set CLK_FREQ [expr {double(round(400000000/$CLK_DIV_DEC))/1000000}]
+}
+if {$USER_CLK_DIVIDEND == 320} {
+set CLK_FREQ [expr {double(round(320000000/$CLK_DIV_DEC))/1000000}]
+}
+
+set CLK_PERIOD [expr {double(round(1000000/$CLK_FREQ))/1000}]
+
+create_clock -name {clk_out_o} -period $CLK_PERIOD [get_ports clk_out_o]
+
+    

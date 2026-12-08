@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="ap6a00b" date="2026 02 26 12:11:35" device="LAV-AT-X70" device_int="ap6a400c" display_module="Scatter-Gather DMA" display_vendor="latticesemi.com" family="LAV-AT" gen_platform="Propel" gen_platform_version="2025.2.0.2512111315" generator="ipgen" library="ip" module="sgdma" name="eth_sgdma" operation="Industrial" package="LFG1156" package_int="LFG1156" partnumber="LAV-AT-X70-3LFG1156I" source_format="Verilog" speed="3" speed_int="3" vendor="latticesemi.com" version="2.6.0">
+ <Package>
+  <File modified="2026 02 26 12:11:35" name="rtl/eth_sgdma_bb.sv" type="black_box_verilog"/>
+  <File modified="2026 02 26 12:11:35" name="eth_sgdma.cfg" type="cfg"/>
+  <File modified="2026 02 26 12:11:35" name="misc/eth_sgdma_tmpl.sv" type="template_verilog"/>
+  <File modified="2026 02 26 12:11:35" name="misc/eth_sgdma_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 02 26 12:11:35" name="rtl/eth_sgdma.sv" type="top_level_system_verilog"/>
+  <File modified="2026 02 26 12:11:35" name="constraints/constraint.sdc" stage="lse:all,synplify:all" type="tcl_constraints"/>
+  <File modified="2026 02 26 12:11:35" name="constraints/eth_sgdma.ldc" type="timing_constraints"/>
+  <File modified="2026 02 26 12:11:35" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 02 26 12:11:35" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 02 26 12:11:35" name="eval/dut_params.v" type="dependency_file"/>
+  <File modified="2026 02 26 12:11:35" name="eval/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 02 26 12:11:35" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 02 26 12:11:35" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/clk_osc.v" type="testbench_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/clk_osc_avant.v" type="testbench_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/debounce.v" type="testbench_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/pll.v" type="testbench_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/pll_avant.v" type="testbench_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/sgdma_ed_apb_m.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/sgdma_ed_axi_mem.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/sgdma_ed_axil_m.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/sgdma_ed_axis_rx.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/sgdma_ed_axis_tx.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/tb_top.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/tb_top_Avant.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/tb_top_Certus_NX.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="testbench/tb_top_Certus_Pro_NX.sv" type="testbench_system_verilog"/>
+  <File modified="2026 02 23 01:55:43" name="eval/constraint.pdc" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/evalF.F" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/eval_constraint_Avant_X_Versa_Board.pdc" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/eval_constraint_CPNX_Eval_Board.pdc" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/eval_constraint_CPNX_PCIe_Bridge_Board.pdc" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/eval_constraint_Certus_NX_Versa_Board.pdc" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/eval_top_Avant.sv" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/eval_top_Certus_NX.sv" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="eval/eval_top_Certus_Pro_NX.sv" type="eval"/>
+  <File modified="2026 02 23 01:55:43" name="driver/sgdma.c" type="driver_source"/>
+  <File modified="2026 02 23 01:55:43" name="driver/sgdma.h" type="driver_header"/>
+ </Package>
+</RadiantModule>

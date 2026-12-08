@@ -1,0 +1,207 @@
+<?xml version="1.0" ?>
+<ipxact:design xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:lattice="http://www.latticesemi.com/lattice" xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <ipxact:vendor>latticesemi.com</ipxact:vendor>
+    <ipxact:library>ip</ipxact:library>
+    <ipxact:name>tsemac_rx_axis_fifo</ipxact:name>
+    <ipxact:version>1.0.0</ipxact:version>
+    <ipxact:componentInstances>
+        <ipxact:componentInstance>
+            <ipxact:instanceName>axis_fifo_inst</ipxact:instanceName>
+            <ipxact:componentRef library="ip" name="axis_fifo" vendor="latticesemi.com" version="1.0.0">
+                <ipxact:configurableElementValues>
+                    <ipxact:configurableElementValue referenceId="TDATA_WIDTH">8</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TID_WIDTH">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="TDEST_WIDTH">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FIFO_DEPTH">128</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FAMILY">LAV-AT</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="IMPLEMENTATION">LUT</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CLK_MODE">ASYNC</ipxact:configurableElementValue>
+                </ipxact:configurableElementValues>
+            </ipxact:componentRef>
+        </ipxact:componentInstance>
+    </ipxact:componentInstances>
+    <ipxact:adHocConnections>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_aclk_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_aclk_i"/>
+                <ipxact:externalPortReference portRef="s_aclk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_aresetn_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_aresetn_i"/>
+                <ipxact:externalPortReference portRef="s_aresetn_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_aclk_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_aclk_i"/>
+                <ipxact:externalPortReference portRef="m_aclk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_aresetn_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_aresetn_i"/>
+                <ipxact:externalPortReference portRef="m_aresetn_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_axis_tvalid_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_axis_tvalid_i"/>
+                <ipxact:externalPortReference portRef="s_axis_tvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_axis_tdata_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_axis_tdata_i"/>
+                <ipxact:externalPortReference portRef="s_axis_tdata_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_axis_tkeep_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_axis_tkeep_i"/>
+                <ipxact:externalPortReference portRef="s_axis_tkeep_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>0</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_axis_tlast_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_axis_tlast_i"/>
+                <ipxact:externalPortReference portRef="s_axis_tlast_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_axis_tid_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_axis_tid_i"/>
+                <ipxact:externalPortReference portRef="s_axis_tid_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>0</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_axis_tdest_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_axis_tdest_i"/>
+                <ipxact:externalPortReference portRef="s_axis_tdest_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>0</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.s_axis_tready_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="s_axis_tready_o"/>
+                <ipxact:externalPortReference portRef="s_axis_tready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_axis_tready_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_axis_tready_i"/>
+                <ipxact:externalPortReference portRef="m_axis_tready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_axis_tvalid_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_axis_tvalid_o"/>
+                <ipxact:externalPortReference portRef="m_axis_tvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_axis_tdata_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_axis_tdata_o"/>
+                <ipxact:externalPortReference portRef="m_axis_tdata_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_axis_tkeep_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_axis_tkeep_o"/>
+                <ipxact:externalPortReference portRef="m_axis_tkeep_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>0</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_axis_tlast_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_axis_tlast_o"/>
+                <ipxact:externalPortReference portRef="m_axis_tlast_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_axis_tid_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_axis_tid_o"/>
+                <ipxact:externalPortReference portRef="m_axis_tid_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>0</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>tsemac_rx_axis_fifo.m_axis_tdest_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="tsemac_rx_axis_fifo" portRef="m_axis_tdest_o"/>
+                <ipxact:externalPortReference portRef="m_axis_tdest_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>0</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+    </ipxact:adHocConnections>
+</ipxact:design>

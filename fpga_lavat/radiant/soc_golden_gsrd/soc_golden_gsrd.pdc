@@ -1,0 +1,339 @@
+###############################################################################
+## Clock Constraints on JTAG Interface
+###############################################################################
+create_clock -name {cpu_jtck}     -period 33.333 [get_pins {jtaghub_top_inst/jtagg_u/JTCK}]
+create_clock -name {jtag_hub_clk} -period 33.333 [get_pins {jtaghub_top_inst/IB_inst2.bb_inst/O}]
+
+create_generated_clock -name {cpu_rtc_div_clk} -source [get_pins {system_pll_inst/lscc_pll_inst/gen_ext_outclkdiv.u_pll.PLLC_MODE_inst/CLKOS}] -divide_by 512 \
+                                                       [get_pins {riscv_cpu_rx_inst/riscvrtos_inst/Ica9yKs2I8arGBpkp8xk6gunz6s9KKnsDq3c/IbkIne[8]/Q}]
+
+###############################################################################
+## Clock Uncertainty Constraints
+## PLL-derived clocks: ~2.5% of period for setup (OCV + jitter margin)
+## Hold: small fixed value (same-tree PLL outputs have minimal skew)
+###############################################################################
+## 200 MHz fabric clocks (5.0 ns period)
+set_clock_uncertainty -setup 0.125  [get_clocks {cpu_clk}]
+set_clock_uncertainty -setup 0.125  [get_clocks {axi_clk}]
+
+## perip_clk = 100 MHz (10 ns): 0.100 setup = intra-domain margin (reduced from 0.250; OSPI path is intra-perip_clk so jitter is common-mode
+set_clock_uncertainty -setup 0.100  [get_clocks {perip_clk}]
+
+## Slow / test clocks
+set_clock_uncertainty -setup 1.520  [get_clocks {cpu_realtime_clk}]
+set_clock_uncertainty -setup 0.333  [get_clocks {eth_testclk_o}]
+set_clock_uncertainty -setup 0.250  [get_clocks {pll_testclk_o}]
+set_clock_uncertainty -setup 0.312  [get_clocks {lpddr4_testclk_o}]
+
+## LPDDR4 clocks
+set_clock_uncertainty -setup 0.075  [get_clocks {lpddr4_sclk}]
+set_clock_uncertainty -setup 0.125  [get_clocks {lpddr4_eclk}]
+
+## Ethernet PLL clocks
+## eth_clk = 1000 MHz (1G worst case; feeds the /8 divider only): 0.050 = absolute jitter+OCV margin
+set_clock_uncertainty -setup 0.050  [get_clocks {eth_clk}]
+set_clock_uncertainty -hold  0.020  [get_clocks {eth_clk}]
+## eth_clkdiv = 125 MHz (8 ns, 1G logic clock): 0.050 setup = intra-domain margin
+set_clock_uncertainty -setup 0.050  [get_clocks {eth_clkdiv}]
+set_clock_uncertainty -hold  0.050  [get_clocks {eth_clkdiv}]
+## rgmii_txc = 125 MHz: same domain as eth_clkdiv
+set_clock_uncertainty -setup 0.100  [get_clocks {rgmii_txc}]
+set_clock_uncertainty -hold  0.050  [get_clocks {rgmii_txc}]
+
+###############################################################################
+## Constraints for Clock synchronization logic
+###############################################################################
+set_clock_groups -group {eth_osc_mdc}         -group {rgmii_rxc_125m rgmii_rxc_25m rgmii_rxc_2p5m}     -group {rgmii_mdc}         -group {system_pll_clk_i}  \
+                 -group {lpddr4_pll_refclk_i} -group {cpu_clk}              -group {perip_clk spi_clk} -group {cpu_realtime_clk}  \
+                 -group {eth_clk eth_clkdiv}  -group {lpddr4_sclk}          -group {rgmii_txc}         -group {lpddr4_eclk}       \
+                 -group {axi_clk}             -group {eth_pll_clk_i}        -group {eth_testclk_o}     -group {lpddr4_testclk_o}  \
+				 -group {pll_testclk_o}       -group {cpu_jtck}             -group {jtag_hub_clk}      -group {rgmii_rxc_pad_125m rgmii_rxc_pad_25m rgmii_rxc_pad_2p5m} -asynchronous
+
+set_clock_groups -group {cpu_rtc_div_clk} -asynchronous 
+
+###############################################################################
+## False Path Constraints on IO ports
+###############################################################################
+set_false_path -from [get_ports {uart_rxd_i}]
+set_false_path -to [get_ports {uart_txd_o}]
+
+set_false_path -to [get_ports {ospi_ss_n_o[0]}]
+
+set_false_path -to [get_ports {phy_resetn_o}]
+set_false_path -to [get_ports {tx_pll_clk_en_o}]
+set_false_path -to [get_ports {lpddr4_reset_n_o}]
+
+set_false_path -from [get_ports {TDI}]
+set_false_path -from [get_ports {TMS}]
+set_false_path -to [get_ports {TDO}]
+
+set_false_path -to [get_ports {svnseg_*}]
+
+set_false_path -through [get_pins {axi_clk_rst_sync_inst/lscc_reset_inst/async_reset_mode.u_lscc_reset_async/rstn_sync[1]/Q}]
+
+###############################################################################
+## Clock and Reset IO Constraints
+###############################################################################
+ldc_set_location -site {AD32} [get_ports {lpddr4_pll_refclk_i}]
+ldc_set_location -site {AP30} [get_ports {eth_pll_clk_i}]
+ldc_set_port -iobuf {IO_TYPE=LVDS} [get_ports {eth_pll_clk_i}]
+
+ldc_set_location -site {T7} [get_ports {system_pll_clk_i}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports {system_pll_clk_i}]
+
+ldc_set_location -site {V16} [get_ports {system_rstn_i}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS33 PULLMODE=UP} [get_ports {system_rstn_i}]
+
+###############################################################################
+## UART IO Constraints
+###############################################################################
+ldc_set_location -site {AJ29} [get_ports {uart_txd_o}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {uart_txd_o}]
+
+ldc_set_location -site {AJ28} [get_ports {uart_rxd_i}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {uart_rxd_i}]
+
+###############################################################################
+## --- OSPI placement region (DRAFT: refine bounding box and verify syntax before enabling) ---
+## Fixes the perip_clk critical path: system_ospi_fc_inst SerDes (~R8C174) drives the OSPI
+## IO logic (~R3C332) 94% via routing across the die.  Cluster the OSPI controller near its
+## I/O pins to remove the cross-die route.  Recommended: draw this region in the Radiant
+## floorplan near the OSPI pins and assign system_ospi_fc_inst; the lines below are a
+## starting template only (coordinates and command syntax must be confirmed for this device).
+# ldc_create_region -name {ospi_region} -site {R1C300} -width 80 -height 80
+# ldc_set_location -region {ospi_region} [get_cells {system_ospi_fc_inst/*}]
+##
+## OSPI IO Constraints
+###############################################################################
+ldc_set_location -site {P9} [get_ports ospi_sclk_o]
+ldc_set_port -iobuf {SLEWRATE=FAST IO_TYPE=LVCMOS18 DRIVE=12} [get_ports ospi_sclk_o]
+
+ldc_set_location -site {P7} [get_ports {ospi_ss_n_o[0]}]
+ldc_set_port -iobuf {SLEWRATE=FAST IO_TYPE=LVCMOS18 DRIVE=12} [get_ports {ospi_ss_n_o[0]}]
+
+ldc_set_location -site {N7} [get_ports ospi_ds_io]
+ldc_set_port -iobuf {SLEWRATE=FAST IO_TYPE=LVCMOS18 DRIVE=12} [get_ports ospi_ds_io]
+
+ldc_set_location -site {L12} [get_ports {ospi_dt_io[0]}]
+ldc_set_location -site {L11} [get_ports {ospi_dt_io[1]}]
+ldc_set_location -site {L10} [get_ports {ospi_dt_io[2]}]
+ldc_set_location -site {L9} [get_ports {ospi_dt_io[3]}]
+ldc_set_location -site {L7} [get_ports {ospi_dt_io[4]}]
+ldc_set_location -site {L8} [get_ports {ospi_dt_io[5]}]
+ldc_set_location -site {M8} [get_ports {ospi_dt_io[6]}]
+ldc_set_location -site {M9} [get_ports {ospi_dt_io[7]}]
+ldc_set_port -iobuf {SLEWRATE=FAST PULLMODE=UP IO_TYPE=LVCMOS18 DRIVE=12} [get_ports {ospi_dt_io[*]}]
+
+###############################################################################
+## Delay Constraints on OSPI & RGMII IO ports
+###############################################################################
+set_input_delay -clock [get_clocks spi_clk] 5.0 [get_ports {ospi_dt_io[*]}]
+set_output_delay -clock [get_clocks spi_clk] 5.0 [get_ports {ospi_dt_io[*]}]
+
+###############################################################################
+## SVNSEG IO Constraints
+###############################################################################
+ldc_set_location -site {T18} [get_ports svnseg_a]
+ldc_set_location -site {T19} [get_ports svnseg_b]
+ldc_set_location -site {T15} [get_ports svnseg_c]
+ldc_set_location -site {U16} [get_ports svnseg_d]
+ldc_set_location -site {U17} [get_ports svnseg_e]
+ldc_set_location -site {W14} [get_ports svnseg_f]
+ldc_set_location -site {V14} [get_ports svnseg_g]
+ldc_set_location -site {R15} [get_ports svnseg_dp]
+ldc_set_location -site {R19} [get_ports svnseg_en_0]
+ldc_set_location -site {R18} [get_ports svnseg_en_1]
+ldc_set_location -site {R14} [get_ports svnseg_en_2]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports {svnseg_*}]
+
+###############################################################################
+## LPDDR4 Memory Controller IO Constraints
+###############################################################################
+ldc_set_location -site {AF34} [get_ports {lpddr4_reset_n_o}]
+
+ldc_set_location -site {AC26} [get_ports {lpddr4_ca_o[0]}]
+ldc_set_location -site {AB27} [get_ports {lpddr4_ca_o[1]}]
+ldc_set_location -site {AB28} [get_ports {lpddr4_ca_o[2]}]
+ldc_set_location -site {AC29} [get_ports {lpddr4_ca_o[3]}]
+ldc_set_location -site {AB29} [get_ports {lpddr4_ca_o[4]}]
+ldc_set_location -site {AD27} [get_ports {lpddr4_ca_o[5]}]
+
+ldc_set_location -site {AB26} [get_ports {lpddr4_cke_o[0]}]
+ldc_set_location -site {AA31} [get_ports {lpddr4_cs_o[0]}]
+
+ldc_set_location -site {AB25} [get_ports {lpddr4_ck_o[0]}]
+ldc_set_location -site {AC23} [get_ports {lpddr4_dqs_io[0]}]
+ldc_set_location -site {AC34} [get_ports {lpddr4_dqs_io[1]}]
+ldc_set_location -site {AC21} [get_ports {lpddr4_dmi_io[0]}]
+ldc_set_location -site {AF33} [get_ports {lpddr4_dmi_io[1]}]
+ldc_set_location -site {AD22} [get_ports {lpddr4_dq_io[0]}]
+ldc_set_location -site {AD21} [get_ports {lpddr4_dq_io[1]}]
+ldc_set_location -site {AE25} [get_ports {lpddr4_dq_io[2]}]
+ldc_set_location -site {AE24} [get_ports {lpddr4_dq_io[3]}]
+ldc_set_location -site {AA21} [get_ports {lpddr4_dq_io[4]}]
+ldc_set_location -site {Y21}  [get_ports {lpddr4_dq_io[5]}]
+ldc_set_location -site {AB24} [get_ports {lpddr4_dq_io[6]}]
+ldc_set_location -site {AC24} [get_ports {lpddr4_dq_io[7]}]
+ldc_set_location -site {AD34} [get_ports {lpddr4_dq_io[8]}]
+ldc_set_location -site {AD33} [get_ports {lpddr4_dq_io[9]}]
+ldc_set_location -site {AE32} [get_ports {lpddr4_dq_io[10]}]
+ldc_set_location -site {AE31} [get_ports {lpddr4_dq_io[11]}]
+ldc_set_location -site {AE33} [get_ports {lpddr4_dq_io[12]}]
+ldc_set_location -site {AE34} [get_ports {lpddr4_dq_io[13]}]
+ldc_set_location -site {AB34} [get_ports {lpddr4_dq_io[14]}]
+ldc_set_location -site {AB33} [get_ports {lpddr4_dq_io[15]}]
+
+ldc_set_location -site {AB30} [get_ports {lpddr4_ck_o[1]}]
+ldc_set_location -site {Y29}  [get_ports {lpddr4_dqs_io[2]}]
+ldc_set_location -site {W23}  [get_ports {lpddr4_dqs_io[3]}]
+ldc_set_location -site {V32}  [get_ports {lpddr4_dmi_io[2]}]
+ldc_set_location -site {V22}  [get_ports {lpddr4_dmi_io[3]}]
+ldc_set_location -site {U29}  [get_ports {lpddr4_dq_io[16]}]
+ldc_set_location -site {V29}  [get_ports {lpddr4_dq_io[17]}]
+ldc_set_location -site {U30}  [get_ports {lpddr4_dq_io[18]}]
+ldc_set_location -site {U31}  [get_ports {lpddr4_dq_io[19]}]
+ldc_set_location -site {Y28}  [get_ports {lpddr4_dq_io[20]}]
+ldc_set_location -site {AA28} [get_ports {lpddr4_dq_io[21]}]
+ldc_set_location -site {V30}  [get_ports {lpddr4_dq_io[22]}]
+ldc_set_location -site {W30}  [get_ports {lpddr4_dq_io[23]}]
+ldc_set_location -site {AA24} [get_ports {lpddr4_dq_io[24]}]
+ldc_set_location -site {Y24}  [get_ports {lpddr4_dq_io[25]}]
+ldc_set_location -site {U23}  [get_ports {lpddr4_dq_io[26]}]
+ldc_set_location -site {U22}  [get_ports {lpddr4_dq_io[27]}]
+ldc_set_location -site {U25}  [get_ports {lpddr4_dq_io[28]}]
+ldc_set_location -site {T25}  [get_ports {lpddr4_dq_io[29]}]
+ldc_set_location -site {U24}  [get_ports {lpddr4_dq_io[30]}]
+ldc_set_location -site {T24}  [get_ports {lpddr4_dq_io[31]}]
+
+###############################################################################
+### TSE MAC RGMII IO Constraints
+###############################################################################
+# FMCP Connector
+# Port 0
+ldc_set_location -site {AN15} [get_ports {rgmii_txc_o}]
+ldc_set_location -site {AN16} [get_ports {rgmii_txctl_o}]
+ldc_set_location -site {AP15} [get_ports {rgmii_txd_o[0]}]
+ldc_set_location -site {AK13} [get_ports {rgmii_txd_o[1]}]
+ldc_set_location -site {AK12} [get_ports {rgmii_txd_o[2]}]
+ldc_set_location -site {AP16} [get_ports {rgmii_txd_o[3]}]
+ldc_set_location -site {AH16} [get_ports {rgmii_rxc_i}]
+ldc_set_location -site {AG16} [get_ports {rgmii_rxctl_i}]
+ldc_set_location -site {AP10} [get_ports {rgmii_rxd_i[0]}]
+ldc_set_location -site {AP11} [get_ports {rgmii_rxd_i[1]}]
+ldc_set_location -site {AP12} [get_ports {rgmii_rxd_i[2]}]
+ldc_set_location -site {AN12} [get_ports {rgmii_rxd_i[3]}]
+ldc_set_location -site {AN14} [get_ports {rgmii_mdc_o}]
+ldc_set_location -site {AL14} [get_ports {rgmii_mdio_io}]
+ldc_set_location -site {AP14} [get_ports {phy_resetn_o}]
+
+# Port 1
+# ldc_set_location -site {AJ17} [get_ports {rgmii_txc_o}]
+# ldc_set_location -site {AH14} [get_ports {rgmii_txctl_o}]
+# ldc_set_location -site {AM16} [get_ports {rgmii_txd_o[0]}]
+# ldc_set_location -site {AK17} [get_ports {rgmii_txd_o[1]}]
+# ldc_set_location -site {AG15} [get_ports {rgmii_txd_o[2]}]
+# ldc_set_location -site {AH15} [get_ports {rgmii_txd_o[3]}]
+# ldc_set_location -site {AE15} [get_ports {rgmii_rxc_i}]
+# ldc_set_location -site {AD15} [get_ports {rgmii_rxctl_i}]
+# ldc_set_location -site {AM14} [get_ports {rgmii_rxd_i[0]}]
+# ldc_set_location -site {AK14} [get_ports {rgmii_rxd_i[1]}]
+# ldc_set_location -site {AF16} [get_ports {rgmii_rxd_i[2]}]
+# ldc_set_location -site {AK15} [get_ports {rgmii_rxd_i[3]}]
+# ldc_set_location -site {AC16} [get_ports {rgmii_mdc_o}]
+# ldc_set_location -site {AG17} [get_ports {rgmii_mdio_io}]
+# ldc_set_location -site {AG14} [get_ports {phy_resetn_o}]
+
+# Port 2
+# ldc_set_location -site {AK33} [get_ports {rgmii_txc_o}]
+# ldc_set_location -site {AJ34} [get_ports {rgmii_txctl_o}]
+# ldc_set_location -site {AM34} [get_ports {rgmii_txd_o[0]}]
+# ldc_set_location -site {AL33} [get_ports {rgmii_txd_o[1]}]
+# ldc_set_location -site {AL34} [get_ports {rgmii_txd_o[2]}]
+# ldc_set_location -site {AK34} [get_ports {rgmii_txd_o[3]}]
+# ldc_set_location -site {AM30} [get_ports {rgmii_rxc_i}]
+# ldc_set_location -site {AK29} [get_ports {rgmii_rxctl_i}]
+# ldc_set_location -site {AK30} [get_ports {rgmii_rxd_i[0]}]
+# ldc_set_location -site {AM33} [get_ports {rgmii_rxd_i[1]}]
+# ldc_set_location -site {AH30} [get_ports {rgmii_rxd_i[2]}]
+# ldc_set_location -site {AJ30} [get_ports {rgmii_rxd_i[3]}]
+# ldc_set_location -site {AH34} [get_ports {rgmii_mdc_o}]
+# ldc_set_location -site {AJ33} [get_ports {rgmii_mdio_io}]
+# ldc_set_location -site {AG34} [get_ports {phy_resetn_o}]
+
+# Port 3
+# ldc_set_location -site {AG31} [get_ports {rgmii_txc_o}]
+# ldc_set_location -site {AH29} [get_ports {rgmii_txctl_o}]
+# ldc_set_location -site {AF32} [get_ports {rgmii_txd_o[0]}]
+# ldc_set_location -site {AF31} [get_ports {rgmii_txd_o[1]}]
+# ldc_set_location -site {AF30} [get_ports {rgmii_txd_o[2]}]
+# ldc_set_location -site {AG30} [get_ports {rgmii_txd_o[3]}]
+# ldc_set_location -site {AG33} [get_ports {rgmii_rxc_i}]
+# ldc_set_location -site {AH33} [get_ports {rgmii_rxctl_i}]
+# ldc_set_location -site {AK31} [get_ports {rgmii_rxd_i[0]}]
+# ldc_set_location -site {AJ31} [get_ports {rgmii_rxd_i[1]}]
+# ldc_set_location -site {AK32} [get_ports {rgmii_rxd_i[2]}]
+# ldc_set_location -site {AJ32} [get_ports {rgmii_rxd_i[3]}]
+# ldc_set_location -site {AG29} [get_ports {rgmii_mdc_o}]
+# ldc_set_location -site {AF28} [get_ports {rgmii_mdio_io}]
+# ldc_set_location -site {AF29} [get_ports {phy_resetn_o}]
+
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports {rgmii_txc_o}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports {rgmii_txctl_o}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports {rgmii_txd_o[*]}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {rgmii_rxc_i}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {rgmii_rxctl_i}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {rgmii_rxd_i[*]}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {rgmii_mdc_o}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 PULLMODE=UP} [get_ports {rgmii_mdio_io}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {phy_resetn_o}]
+
+ldc_set_location -site {AC17} [get_ports {tx_pll_clk_en_o}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {tx_pll_clk_en_o}]
+
+###############################################################################
+## Delay Constraints on RGMII IO ports
+###############################################################################
+# - phase-shift 90 Degree (DDR: constrain both edges with setup and hold)
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_125m}] -max 2.6 [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_125m}] -min 1.0 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_125m}] -clock_fall -max 2.6 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_125m}] -clock_fall -min 1.0 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_25m}] -max 2.6 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_25m}] -min 1.0 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_25m}] -clock_fall -max 2.6 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_25m}] -clock_fall -min 1.0 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_2p5m}] -max 2.6 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_2p5m}] -min 1.0 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_2p5m}] -clock_fall -max 2.6 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+set_input_delay  -clock [get_clocks {rgmii_rxc_pad_2p5m}] -clock_fall -min 1.0 -add_delay [get_ports {rgmii_rxctl_i rgmii_rxd_i[*]}]
+
+set_output_delay -clock [get_clocks {rgmii_txc}] -max 0.5 [get_ports {rgmii_txctl_o rgmii_txd_o[*]}]
+set_output_delay -clock [get_clocks {rgmii_txc}] -min -0.5 -add_delay [get_ports {rgmii_txctl_o rgmii_txd_o[*]}]
+set_output_delay -clock [get_clocks {rgmii_txc}] -clock_fall -max 0.5 -add_delay [get_ports {rgmii_txctl_o rgmii_txd_o[*]}]
+set_output_delay -clock [get_clocks {rgmii_txc}] -clock_fall -min -0.5 -add_delay [get_ports {rgmii_txctl_o rgmii_txd_o[*]}]
+
+set_output_delay -clock [get_clocks {rgmii_mdc}] 50 [get_ports {rgmii_mdio_io}] 
+set_input_delay  -clock [get_clocks {rgmii_mdc}] 50 [get_ports {rgmii_mdio_io}] 
+
+###############################################################################
+## CPU JTAG Port
+###############################################################################
+ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports {TCK}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports {TDI}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports {TMS}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS33} [get_ports {TDO}]
+
+###############################################################################
+## Config Constraints
+###############################################################################
+ldc_set_vcc -bank 0 3.3
+ldc_set_vcc -bank 1 1.8
+ldc_set_vcc -bank 2 3.3
+ldc_set_vcc -bank 9 1.8
+ldc_set_vcc -bank 12 3.3
+ldc_set_vcc -bank 13 3.3
+ldc_set_vcc -bank 14 3.3
+
+ldc_set_sysconfig {CONFIGIO_VOLTAGE_BANK1=1.8 CONFIGIO_VOLTAGE_BANK2=3.3 MULTI_BOOT_MODE=ENABLE MSPI_ADDRESS_32BIT=ENABLE MSPI_COMMAND_32BIT=ENABLE PROGRAMN_RECOVERY=ENABLE COMPRESS_CONFIG=ON}

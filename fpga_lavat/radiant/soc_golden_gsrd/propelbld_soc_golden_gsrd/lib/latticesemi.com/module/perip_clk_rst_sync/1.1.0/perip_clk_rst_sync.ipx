@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="ap6a00b" date="2026 02 26 12:09:46" device="LAV-AT-X70" device_int="ap6a400c" display_module="Reset Modules" display_vendor="latticesemi.com" family="LAV-AT" gen_platform="Propel" gen_platform_version="2025.2.0.2512111315" generator="ipgen" library="module" module="lscc_reset" name="perip_clk_rst_sync" operation="Industrial" package="LFG1156" package_int="LFG1156" partnumber="LAV-AT-X70-3LFG1156I" source_format="Verilog" speed="3" speed_int="3" vendor="latticesemi.com" version="1.1.0">
+ <Package>
+  <File modified="2026 02 26 12:09:46" name="rtl/perip_clk_rst_sync_bb.sv" type="black_box_verilog"/>
+  <File modified="2026 02 26 12:09:46" name="perip_clk_rst_sync.cfg" type="cfg"/>
+  <File modified="2026 02 26 12:09:46" name="misc/perip_clk_rst_sync_tmpl.sv" type="template_verilog"/>
+  <File modified="2026 02 26 12:09:46" name="misc/perip_clk_rst_sync_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 02 26 12:09:46" name="rtl/perip_clk_rst_sync.sv" type="top_level_system_verilog"/>
+  <File modified="2026 02 26 12:09:46" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 02 26 12:09:46" name="design.xml" type="IP-XACT_design"/>
+ </Package>
+</RadiantModule>

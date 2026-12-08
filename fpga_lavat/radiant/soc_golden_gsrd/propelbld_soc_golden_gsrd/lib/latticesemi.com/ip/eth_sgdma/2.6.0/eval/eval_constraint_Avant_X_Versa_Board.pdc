@@ -1,0 +1,20 @@
+##### Pins for Avant G/X Versa Board (LAV-X70-VERSA-EVN-ES)
+
+## Push Button SW12(DIP_SWITCH1); LED D47(pin AJ13), LED D45(pin AN10)
+ldc_set_location -site {V16} [get_ports rstn_usr]
+ldc_set_location -site {AJ13} [get_ports test_fail]
+ldc_set_location -site {AN10} [get_ports test_done]
+
+## 7-Segment LED, will light when the output is driven High
+ldc_set_location -site {T18} [get_ports seg_A]
+ldc_set_location -site {T19} [get_ports seg_B]
+ldc_set_location -site {T15} [get_ports seg_C]
+ldc_set_location -site {U16} [get_ports seg_D]
+ldc_set_location -site {U17} [get_ports seg_E]
+ldc_set_location -site {W14} [get_ports seg_F]
+ldc_set_location -site {V14} [get_ports seg_G]
+ldc_set_location -site {R19} [get_ports k_dig1]
+
+set_max_delay -from [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_s2mm_cfg_addr/genblk1.din*.ff_inst/Q] -to [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_s2mm_cfg_addr/genblk1.dout*.ff_inst/DF] -datapath_only 5
+set_max_delay -from [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_mm2s_cfg_addr/genblk1.din*.ff_inst/Q] -to [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_mm2s_cfg_addr/genblk1.dout*.ff_inst/DF] -datapath_only 5
+

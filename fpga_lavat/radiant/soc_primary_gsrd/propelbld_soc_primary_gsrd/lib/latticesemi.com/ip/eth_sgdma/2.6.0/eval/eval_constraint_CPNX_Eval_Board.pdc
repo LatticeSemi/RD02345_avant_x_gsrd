@@ -1,0 +1,6 @@
+ldc_set_location -site {J5} [get_ports rstn_usr]
+ldc_set_location -site {T4} [get_ports test_fail]
+ldc_set_location -site {M9} [get_ports test_done]
+
+set_max_delay -from [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_s2mm_cfg_addr/genblk1.din*.ff_inst/Q] -to [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_s2mm_cfg_addr/genblk1.dout*.ff_inst/DF] -datapath_only 5
+set_max_delay -from [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_mm2s_cfg_addr/genblk1.din*.ff_inst/Q] -to [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_mm2s_cfg_addr/genblk1.dout*.ff_inst/DF] -datapath_only 5

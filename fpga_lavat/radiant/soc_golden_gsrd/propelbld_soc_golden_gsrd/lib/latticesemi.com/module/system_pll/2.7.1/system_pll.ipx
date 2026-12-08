@@ -1,0 +1,17 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="ap6a00b" date="2026 07 10 08:51:31" device="LAV-AT-X70" device_int="ap6a400c" display_module="PLL" display_vendor="latticesemi.com" family="LAV-AT" gen_platform="Propel" gen_platform_version="2026.1.0.2606162255" generator="ipgen" library="module" module="pll" name="system_pll" operation="Industrial" package="LFG1156" package_int="LFG1156" partnumber="LAV-AT-X70-3LFG1156I" source_format="Verilog" speed="3" speed_int="3" vendor="latticesemi.com" version="2.7.1">
+ <Package>
+  <File modified="2026 07 10 08:51:31" name="rtl/system_pll_bb.v" type="black_box_verilog"/>
+  <File modified="2026 07 10 08:51:31" name="system_pll.cfg" type="cfg"/>
+  <File modified="2026 07 10 08:51:31" name="misc/system_pll_tmpl.v" type="template_verilog"/>
+  <File modified="2026 07 10 08:51:31" name="misc/system_pll_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 07 10 08:51:31" name="rtl/system_pll.v" type="top_level_verilog"/>
+  <File modified="2026 07 10 08:51:31" name="constraints/constraint.sdc" stage="lse:all,synplify:all" type="tcl_constraints"/>
+  <File modified="2026 07 10 08:51:31" name="constraints/system_pll.ldc" type="timing_constraints"/>
+  <File modified="2026 07 10 08:51:31" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 07 10 08:51:31" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 07 10 08:51:31" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 07 10 08:51:31" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2026 07 08 08:34:25" name="testbench/tb_top.v" type="testbench_verilog"/>
+ </Package>
+</RadiantModule>

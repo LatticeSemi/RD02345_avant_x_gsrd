@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RadiantProject version="4.2" radiant="2026.1.0.37.0" title="soc_golden_gsrd" device="LAV-AT-X70-3LFG1156I" performance_grade="3" family_int="ap6a00b" device_int="ap6a400cx" package_int="LFG1156" operation_int="IND" speed_int="3" default_implementation="impl_1">
+    <Options/>
+    <Implementation title="impl_1" dir="impl_1" description="impl_1" synthesis="synplify" default_strategy="Strategy1">
+        <Options def_top="soc_golden_gsrd">
+            <Option name="include path" value="."/>
+            <Option name="top" value="soc_golden_gsrd"/>
+        </Options>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/tsemac_tx_axis_fifo/1.0.0/tsemac_tx_axis_fifo.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/cpu_clk_rst_sync/1.1.0/cpu_clk_rst_sync.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/gluelogics/lscc_3digit_7seg.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/system_apb_ic/1.4.0/system_apb_ic.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/system_gpio/1.8.0/system_gpio.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/eth_osc_mdc/2.1.0/eth_osc_mdc.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/system_uni_ic/1.0.0/system_uni_ic.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/eth_sgdma/2.6.0/eth_sgdma.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/perip_clk_rst_sync/1.1.0/perip_clk_rst_sync.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/eth_tse_mac/2.2.0/eth_tse_mac.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/riscv_cpu_rx/2.8.1/riscv_cpu_rx.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/system_boot_mem/2.6.0/system_boot_mem.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/tsemac_rx_axis_fifo/1.0.0/tsemac_rx_axis_fifo.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/system_uart/1.5.0/system_uart.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/gluelogics/eclkdiv8.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/sys_clk_rst_sync/1.1.0/sys_clk_rst_sync.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/lpddr4_sclk_rst_sync/1.1.0/lpddr4_sclk_rst_sync.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/eth_tx_pll/2.7.1/eth_tx_pll.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/system_ospi_fc/1.4.0/system_ospi_fc.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/mac_txclk_rst_sync/1.1.0/mac_txclk_rst_sync.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/dual_boot_fpga_config/1.0.1/dual_boot_fpga_config.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/system_pll/2.7.1/system_pll.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/gluelogics/mdio.v" type="Verilog" type_short="Verilog">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/soc_golden_gsrd.v" type="Verilog" type_short="Verilog">
+            <Options top_module="soc_golden_gsrd"/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/axi4_to_apb_bridge/1.4.0/axi4_to_apb_bridge.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/ip/system_lpddr4_mc/2.7.0/system_lpddr4_mc.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/dma_clk_rst_sync/1.1.0/dma_clk_rst_sync.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/lib/latticesemi.com/module/mac_rxclk_rst_sync/1.1.0/mac_rxclk_rst_sync.ipx" type="IPX_Module" type_short="IPX">
+            <Options/>
+        </Source>
+        <Source name="src/constraints/constraints.sdc" type="Pre-Synthesis Constraints File" type_short="SDC">
+            <Options module_filename="propelbld_soc_golden_gsrd/soc_golden_gsrd.v"/>
+        </Source>
+        <Source name="propelbld_soc_golden_gsrd/soc_golden_gsrd.pdc" type="Physical Constraints File" type_short="PDC">
+            <Options/>
+        </Source>
+    </Implementation>
+    <Strategy name="Strategy1" file="soc_golden_gsrd1.sty"/>
+</RadiantProject>

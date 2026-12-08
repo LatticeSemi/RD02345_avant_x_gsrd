@@ -1,0 +1,893 @@
+<?xml version="1.0" ?>
+<ipxact:design xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:lattice="http://www.latticesemi.com/lattice" xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <ipxact:vendor>latticesemi.com</ipxact:vendor>
+    <ipxact:library>ip</ipxact:library>
+    <ipxact:name>system_ospi_fc</ipxact:name>
+    <ipxact:version>1.4.0</ipxact:version>
+    <ipxact:componentInstances>
+        <ipxact:componentInstance>
+            <ipxact:instanceName>lscc_octal_spi_controller_inst</ipxact:instanceName>
+            <ipxact:componentRef library="ip" name="octal_spi_controller" vendor="latticesemi.com" version="1.4.0">
+                <ipxact:configurableElementValues>
+                    <ipxact:configurableElementValue referenceId="DUT_INST_NAME">tb_top.u_system_ospi_fc.lscc_octal_spi_controller_inst</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_protocol_preset">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_sysclk_freq">100.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_coreclk_freq">100.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_spiclk_pulsewidth">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_spiclk_freq">100.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_spiclk_period">10.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_main_interface">AXI4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_axireq_qsize">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_axil_id">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_axi_id_width">6</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_usr_fifo_map">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fifo_depth">512</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fifo_impl">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_default_lsbf">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_default_cpol">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_default_cpha">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_default_endian">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_default_use_ds">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_default_nonblock_txfifo">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_default_nonblock_rxfifo">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_t_cs_to_sck">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_t_sck_to_cs">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_t_cs_to_cs">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_gen_spi">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_xspi">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_espi">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_tgt_addr_map">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_xip_cap">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_flash_cmd">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_ddr">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_max_num_lane">8</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_max_num_tgt">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_fifo">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_sckdiv">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_lsbf">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_cpol">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_cpha">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_endian">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_use_ds">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_cmdcode">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_tgtmap">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_prog_nonblock">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_addr64">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_tgt_rst">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_config_spi">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_osc">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_use_osc_clk">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_osc_div">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_osc_freq">225.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_io_prim">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_xspi_prim">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_regblock_size">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_fulladdr_decode">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_regblock_baddr">00000000</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_tgt_mem_size">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_tot_tgt_mem_size">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_tgt_actual_baddr">00000000</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_tgt_axi4_baddr">00000400</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_axi4_map_size">1024</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_axi4c_map_size">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_apb_map_size">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_txfifo_cnt">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_rxfifo_cnt">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_genpkt_cnt">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_suppkt_cnt">False</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_pktcntr_width">16</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_en_2byte_fcc">True</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_write_en0">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_write_en1">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_read_sr0">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_read_sr1">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_read_scur0">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_read_scur1">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_page_prog0">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_page_prog1">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_fast_read0">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_fast_read1">00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_read_sr_dummy">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_read_scur_dummy">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcc_fast_rd_dummy">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcmd_busy_val">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcmd_busy_idx">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcmd_prog_fail_idx">4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_fcmd_erase_fail_idx">5</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="gui_xip_addr_pad">5A</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="hide_debug_rtl_params">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DEVICE_FAMILY">LAV-AT</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="DEVICE_NAME">LAV-AT-X70</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="AXI4_TID_WIDTH">6</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_XSPI">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_ESPI">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_MAP_FLASH">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_XIP_MODE">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_FLASH_CMD">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_DDR_MODE">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="MAX_NUMLANE">8</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="MAX_NUM_TGT">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_FIFO">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_SCKDIV">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_LSBF">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_CPOL">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_CPHA">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_ENDIAN">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_DS">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_SET_FCC">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_MAP_FLASH">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_CAP_NONBLK_FIFO">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_FLASH_ADR64">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_TGT_RST">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_LSBF">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_CPOL">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_CPHA">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_DAT_ENDIAN">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_USE_DS">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="NON_BLOCK_TXFIFO">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="NON_BLOCK_RXFIFO">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_CS_ASSERT_TO_SCK">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_SCK_TO_CS_DEASSERT">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="T_CS_TO_NEXT_CS">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_FULLADDR_DECODE">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_REG_BASE_ADDR">32'h00000000</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_START_FADR_OFST">32'h00000000</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_FADR_AXI_BAR">32'h00000400</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_MIN_FADR_ALIGN">32'hFFFFFC00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_FADR_MAP_SIZE">32'hFFFFFC00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="MAIN_INTERFACE">AXI4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USER_IF_DUAL">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USER_IF_TYPE_DATA">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USER_IF_TYPE_CTRL">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USER_IF_FIFO_MAP">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="AXI4_LITE_EN_ID">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="REQ_QUEUE_SIZE">2</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="RXTX_FIFO_SIZE">512</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="MEM_IMPL">HARD_IP</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_2BYTE_FCC">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="CLKI_FREQ">100.0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="SPI_SCKDIV">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USE_CLKDIV1">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_WREN0">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_WREN1">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_RDSR0">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_RDSR1">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_RDSCUR0">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_RDSCUR1">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_PROG0">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_PROG1">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_READ0">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FLASHCMD_READ1">8'h00</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FCFG_RDSR_DUMMY">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FCFG_RDSCUR_DUMMY">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FCFG_FAST_RD_DUMMY">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FCMD_BUSY_VAL">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FCMD_BUSY_IDX">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FCMD_PROG_FAIL_IDX">4</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="FCMD_ERASE_FAIL_IDX">5</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="XIP_ADDR_PAD">8'h5A</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USE_CONFIG_LMMI">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_INT_OSC">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USE_HF_OSC">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="OSC_CLK_DIV">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USE_IO_PRIMITIVE">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="USE_XSPI_PRIMITIVE">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_TXFIFO_CNT">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_RXFIFO_CNT">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_GENPKT_CNT">1</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="EN_SUPPKT_CNT">0</ipxact:configurableElementValue>
+                    <ipxact:configurableElementValue referenceId="PKT_CNTR_WIDTH">5</ipxact:configurableElementValue>
+                </ipxact:configurableElementValues>
+            </ipxact:componentRef>
+        </ipxact:componentInstance>
+    </ipxact:componentInstances>
+    <ipxact:adHocConnections>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.rst_n_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="rst_n_i"/>
+                <ipxact:externalPortReference portRef="rst_n_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.clk_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="clk_i"/>
+                <ipxact:externalPortReference portRef="clk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_sck_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_sck_o"/>
+                <ipxact:externalPortReference portRef="spi_sck_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_ds_io</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_ds_io"/>
+                <ipxact:externalPortReference portRef="spi_ds_io"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_ds_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_ds_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_ds_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_ds_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_ds_oe_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_ds_oe_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_cs_n_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_cs_n_o"/>
+                <ipxact:externalPortReference portRef="spi_cs_n_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>0</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_dt_io</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_dt_io"/>
+                <ipxact:externalPortReference portRef="spi_dt_io">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_dt_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_dt_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_dt_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_dt_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_dt_oe_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_dt_oe_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.spi_tgt_rst_n_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="spi_tgt_rst_n_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.ext_lmmi_clk_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="ext_lmmi_clk_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.int_osc_clk_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="int_osc_clk_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.int_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="int_o"/>
+                <ipxact:externalPortReference portRef="int_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_awready_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_awready_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_awready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_awvalid_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_awvalid_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_awvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_awid_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_awid_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_awid_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>5</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_awaddr_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_awaddr_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_awaddr_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>31</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_awlen_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_awlen_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_awlen_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_awsize_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_awsize_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_awsize_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>2</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_awburst_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_awburst_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_awburst_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_wready_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_wready_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_wready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_wvalid_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_wvalid_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_wvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_wdata_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_wdata_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_wdata_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>31</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_wstrb_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_wstrb_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_wstrb_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>3</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_wlast_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_wlast_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_wlast_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_bready_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_bready_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_bready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_bvalid_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_bvalid_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_bvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_bid_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_bid_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_bid_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>5</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_bresp_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_bresp_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_bresp_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_arready_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_arready_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_arready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_arvalid_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_arvalid_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_arvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_arid_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_arid_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_arid_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>5</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_araddr_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_araddr_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_araddr_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>31</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_arlen_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_arlen_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_arlen_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>7</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_arsize_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_arsize_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_arsize_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>2</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_arburst_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_arburst_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_arburst_i">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_rvalid_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_rvalid_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_rvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_rready_i</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_rready_i"/>
+                <ipxact:externalPortReference portRef="s_axi4_rready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_rid_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_rid_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_rid_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>5</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_rdata_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_rdata_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_rdata_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>31</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_rresp_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_rresp_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_rresp_o">
+                    <ipxact:partSelect>
+                        <ipxact:range>
+                            <ipxact:left>1</ipxact:left>
+                            <ipxact:right>0</ipxact:right>
+                        </ipxact:range>
+                    </ipxact:partSelect>
+                </ipxact:externalPortReference>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_rlast_o</ipxact:name>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_rlast_o"/>
+                <ipxact:externalPortReference portRef="s_axi4_rlast_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_awready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_awready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_awvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_awvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_awid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_awid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_awaddr_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_awaddr_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_awlen_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_awlen_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_awsize_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_awsize_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_awburst_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_awburst_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_wready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_wready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_wvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_wvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_wdata_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_wdata_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_wstrb_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_wstrb_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_wlast_i</ipxact:name>
+            <ipxact:tiedValue>1'b1</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_wlast_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_bready_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_bready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_bvalid_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_bvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_bid_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_bid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_bresp_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_bresp_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_arready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_arready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_arvalid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_arvalid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_arid_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_arid_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_araddr_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_araddr_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_arlen_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_arlen_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_arsize_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_arsize_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_arburst_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_arburst_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_rvalid_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_rvalid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_rready_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_rready_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_rid_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_rid_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_rdata_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_rdata_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_rresp_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_rresp_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_axi4_c_rlast_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_axi4_c_rlast_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_penable_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_penable_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_psel_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_psel_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_pwrite_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_pwrite_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_paddr_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_paddr_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_pwdata_i</ipxact:name>
+            <ipxact:tiedValue>1'b0</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_pwdata_i"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_pready_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_pready_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_pslverr_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_pslverr_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+        <ipxact:adHocConnection>
+            <ipxact:name>system_ospi_fc.s_apb_prdata_o</ipxact:name>
+            <ipxact:tiedValue>open</ipxact:tiedValue>
+            <ipxact:portReferences>
+                <ipxact:internalPortReference componentRef="system_ospi_fc" portRef="s_apb_prdata_o"/>
+            </ipxact:portReferences>
+        </ipxact:adHocConnection>
+    </ipxact:adHocConnections>
+</ipxact:design>

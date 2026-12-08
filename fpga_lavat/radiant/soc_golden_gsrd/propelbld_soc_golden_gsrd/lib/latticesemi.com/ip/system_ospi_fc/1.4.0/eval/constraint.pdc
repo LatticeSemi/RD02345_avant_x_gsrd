@@ -1,0 +1,25 @@
+##================================================================================##
+## Copy these constraints to your top-level pdc and replace path with actual path 
+##================================================================================##
+set CLKI_FREQ 100
+set CLKI_PERIOD 10.0000
+set SCK_DIV 1
+set SCK_PERIOD 10.0000
+set SCK_PERIOD_D2 2.5000
+
+create_clock -name {clk_i} -period $CLKI_PERIOD [get_ports clk_i]
+create_generated_clock -name {spi_sck_o} -source [get_ports clk_i] -divide_by $SCK_DIV [get_ports spi_sck_o]
+
+create_generated_clock -name {clkout_ungated} -source [get_ports clk_i] -divide_by $SCK_DIV [get_pins -hierarchical {lscc_octal_spi_controller_inst/gen_xspi_prim.u_spi_x8_iologic/clkout_ungated}]
+create_generated_clock -name {clkout_rdgated} -source [get_ports clk_i] -divide_by $SCK_DIV [get_pins -hierarchical {lscc_octal_spi_controller_inst/gen_xspi_prim.u_spi_x8_iologic/clkout_rdgated}]
+
+set_input_delay -clock [get_clocks spi_sck_o] 1.0 [get_ports {spi_dt_io[*]}]
+set_output_delay -clock [get_clocks spi_sck_o] 1.0 [get_ports {spi_dt_io[*]}]
+set_false_path -from [get_ports  {rst_n_i}]
+set_false_path -to [get_ports  {spi_cs_n*}]
+
+
+##================================END OF CONSTRAINTS==============================##
+##This is not necessary, added only for eval
+ldc_set_attribute {VIRTUAL_IO=TRUE} [get_ports {s_*}]
+

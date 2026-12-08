@@ -1,0 +1,165 @@
+ldc_set_location -site {AF1} [get_ports clk_125_i]
+ldc_set_port -iobuf {IO_TYPE=LVDS} [get_ports clk_125_i]
+ldc_set_location -site {AA3} [get_ports clk_125_en_o]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports clk_125_en_o]
+#RGMII ch - 0
+ldc_set_location -site {Y10} [get_ports rgmii_txc_0]
+ldc_set_location -site {AB12} [get_ports rgmii_txctl_0]
+ldc_set_location -site {Y11} [get_ports {rgmii_txd_0[0]}]
+ldc_set_location -site {AA2} [get_ports {rgmii_txd_0[1]}]
+ldc_set_location -site {Y2} [get_ports {rgmii_txd_0[2]}]
+ldc_set_location -site {AB13} [get_ports {rgmii_txd_0[3]}]
+ldc_set_location -site {Y7} [get_ports rgmii_rxc_0]
+ldc_set_location -site {Y6} [get_ports rgmii_rxctl_0]
+ldc_set_location -site {AC7} [get_ports {rgmii_rxd_0[0]}]
+ldc_set_location -site {AC6} [get_ports {rgmii_rxd_0[1]}]
+ldc_set_location -site {AD6} [get_ports {rgmii_rxd_0[2]}]
+ldc_set_location -site {AD5} [get_ports {rgmii_rxd_0[3]}]
+ldc_set_location -site {AA8} [get_ports rgmii_mdc_0]
+ldc_set_location -site {Y9} [get_ports rgmii_mdio_0]
+# RGMII ch - 1
+ldc_set_location -site {Y4} [get_ports rgmii_txc_1]
+ldc_set_location -site {AD2} [get_ports rgmii_txctl_1]
+ldc_set_location -site {AB5} [get_ports {rgmii_txd_1[0]}]
+ldc_set_location -site {AA4} [get_ports {rgmii_txd_1[1]}]
+ldc_set_location -site {AC3} [get_ports {rgmii_txd_1[2]}]
+ldc_set_location -site {AC2} [get_ports {rgmii_txd_1[3]}]
+ldc_set_location -site {AB1} [get_ports rgmii_rxc_1]
+ldc_set_location -site {AC1} [get_ports rgmii_rxctl_1]
+ldc_set_location -site {Y8} [get_ports {rgmii_rxd_1[0]}]
+ldc_set_location -site {AD12} [get_ports {rgmii_rxd_1[1]}]
+ldc_set_location -site {AC12} [get_ports {rgmii_rxd_1[2]}]
+ldc_set_location -site {AD11} [get_ports {rgmii_rxd_1[3]}]
+ldc_set_location -site {Y3} [get_ports rgmii_mdc_1]
+ldc_set_location -site {AC5} [get_ports rgmii_mdio_1]
+#RGMII ch - 2
+#ldc_set_location -site {AE14} [get_ports rgmii_txc_0]
+#ldc_set_location -site {AH10} [get_ports rgmii_txctl_0]
+#ldc_set_location -site {AD8} [get_ports {rgmii_txd_0[0]}]
+#ldc_set_location -site {AC15} [get_ports {rgmii_txd_0[1]}]
+#ldc_set_location -site {AC14} [get_ports {rgmii_txd_0[2]}]
+#ldc_set_location -site {AF14} [get_ports {rgmii_txd_0[3]}]
+#ldc_set_location -site {AC8} [get_ports rgmii_rxc_0]
+#ldc_set_location -site {AD3} [get_ports rgmii_rxctl_0]
+#ldc_set_location -site {AD4} [get_ports {rgmii_rxd_0[0]}]
+#ldc_set_location -site {AD7} [get_ports {rgmii_rxd_0[1]}]
+#ldc_set_location -site {AD9} [get_ports {rgmii_rxd_0[2]}]
+#ldc_set_location -site {AD10} [get_ports {rgmii_rxd_0[3]}]
+#ldc_set_location -site {AK10} [get_ports rgmii_mdc_0]
+#ldc_set_location -site {AJ10} [get_ports rgmii_mdio_0]
+# RGMII ch - 3
+#ldc_set_location -site {AL9} [get_ports rgmii_txc_1]
+#ldc_set_location -site {AN6} [get_ports rgmii_txctl_1]
+#ldc_set_location -site {AK8} [get_ports {rgmii_txd_1[0]}]
+#ldc_set_location -site {AL8} [get_ports {rgmii_txd_1[1]}]
+#ldc_set_location -site {AM8} [get_ports {rgmii_txd_1[2]}]
+#ldc_set_location -site {AM9} [get_ports {rgmii_txd_1[3]}]
+#ldc_set_location -site {AN7} [get_ports rgmii_rxc_1]
+#ldc_set_location -site {AP7} [get_ports rgmii_rxctl_1]
+#ldc_set_location -site {AG12} [get_ports {rgmii_rxd_1[0]}]
+#ldc_set_location -site {AB10} [get_ports {rgmii_rxd_1[1]}]
+#ldc_set_location -site {AG13} [get_ports {rgmii_rxd_1[2]}]
+#ldc_set_location -site {AC10} [get_ports {rgmii_rxd_1[3]}]
+#ldc_set_location -site {AN5} [get_ports rgmii_mdc_1]
+#ldc_set_location -site {AP9} [get_ports rgmii_mdio_1]
+# RGMII ch - PHY reset
+ldc_set_location -site {AA9} [get_ports {o_phy_resetn[0]}]
+ldc_set_location -site {AD1} [get_ports {o_phy_resetn[1]}]
+#ldc_set_location -site {AK11} [get_ports {o_phy_resetn[0]}]
+#ldc_set_location -site {AP8} [get_ports {o_phy_resetn[1]}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports rgmii_rxc_0]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports rgmii_rxctl_0]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {rgmii_rxd_0[*]}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports rgmii_txc_0]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports rgmii_txctl_0]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports {rgmii_txd_0[*]}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports rgmii_mdc_0]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 PULLMODE=UP} [get_ports rgmii_mdio_0]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports rgmii_rxc_1]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports rgmii_rxctl_1]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports {rgmii_rxd_1[*]}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports rgmii_txc_1]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports rgmii_txctl_1]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 SLEWRATE=FAST} [get_ports {rgmii_txd_1[*]}]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports rgmii_mdc_1]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18 PULLMODE=UP} [get_ports rgmii_mdio_1]
+ldc_set_attribute {USE_PRIMARY=TRUE} [get_nets {rgmii_txc_0_Z[0]}]
+ldc_set_attribute {USE_PRIMARY=TRUE} [get_nets {rgmii_rxc_0_c[0]}]
+ldc_set_attribute {USE_PRIMARY=TRUE} [get_nets {rgmii_txc_1_Z[0]}]
+ldc_set_attribute {USE_PRIMARY=TRUE} [get_nets {rgmii_rxc_1_c[0]}]
+ldc_set_attribute {USE_PRIMARY=FALSE} [get_nets u_tx_pll/lscc_pll_inst/clkout_testclk_o]
+ldc_set_attribute {USE_PRIMARY=FALSE} [get_nets u_tx_pll/lscc_pll_inst/lmmi_clk_w]
+ldc_set_sysconfig {CONFIGIO_VOLTAGE_BANK1=1.8 CONFIGIO_VOLTAGE_BANK2=3.3}
+# Push button switch
+ldc_set_location -site {AC17} [get_ports resetn_i]
+ldc_set_port -iobuf {PULLMODE=UP IO_TYPE=LVCMOS18} [get_ports resetn_i]
+# Push button switch
+ldc_set_location -site {AP15} [get_ports pause_gen_i]
+ldc_set_port -iobuf {PULLMODE=UP IO_TYPE=LVCMOS18} [get_ports pause_gen_i]
+# DIP switch
+ldc_set_location -site {AA16} [get_ports patgen_start]
+ldc_set_port -iobuf {IO_TYPE=LVCMOS18} [get_ports patgen_start]
+#Led Red - D22 to D29
+ldc_set_location -site {AN15} [get_ports {LED_RED[0]}]
+ldc_set_location -site {AH17} [get_ports {LED_RED[1]}]
+ldc_set_location -site {AG17} [get_ports {LED_RED[2]}]
+ldc_set_location -site {AM14} [get_ports {LED_RED[3]}]
+ldc_set_location -site {AL14} [get_ports {LED_RED[4]}]
+ldc_set_location -site {AK17} [get_ports {LED_RED[5]}]
+ldc_set_location -site {AJ17} [get_ports {LED_RED[6]}]
+ldc_set_location -site {AN14} [get_ports {LED_RED[7]}]
+# --------------------
+# Timing Constraint
+# --------------------
+#Need to update clock period for different speed
+create_clock -name {clk_125} -period 8 [get_ports clk_125_i]
+create_clock -name {pllclk_125} -period 8 [get_pins u_tx_pll/lscc_pll_inst/gen_ext_outclkdiv.u_pll.PLLC_MODE_inst/CLKOP]
+create_clock -name {clk_mdc} -period 100 [get_pins u_osc_ip/lscc_osc_inst/u_OSC/CLKOUT]
+create_clock -name {rgmii_txc_1} -period 8 [get_nets rgmii_txc_1_*]
+create_clock -name {rgmii_rxc_0} -period 8 -waveform {2 6} [get_ports rgmii_rxc_0]
+create_clock -name {rgmii_rxc_1} -period 8 -waveform {2 6} [get_ports rgmii_rxc_1]
+create_clock -name {rgmii_rxc_pad_0} -period 8
+create_clock -name {rgmii_rxc_pad_1} -period 8
+set_clock_groups -group [get_clocks pllclk_125] -group [get_clocks {rgmii_rxc_0 rgmii_rxc_1}] -group [get_clocks clk_mdc] -group [get_clocks rgmii_txc_1] -group [get_clocks {rgmii_rxc_pad_0 rgmii_rxc_pad_1}] -asynchronous
+set_input_delay -clock [get_clocks rgmii_rxc_0] -max 2.6 [get_ports {rgmii_rxctl_0 rgmii_rxd_0[*]}]
+set_input_delay -clock [get_clocks rgmii_rxc_0] -clock_fall -min -add_delay 1 [get_ports {rgmii_rxctl_0 rgmii_rxd_0[*]}]
+set_input_delay -clock [get_clocks rgmii_rxc_1] -max 2.6 [get_ports {rgmii_rxctl_1 rgmii_rxd_1[*]}]
+set_input_delay -clock [get_clocks rgmii_rxc_1] -clock_fall -min -add_delay 1 [get_ports {rgmii_rxctl_1 rgmii_rxd_1[*]}]
+set_output_delay -clock [get_clocks pllclk_125] -max 0.5 [get_ports {rgmii_txctl_0 rgmii_txd_0[*]}]
+set_output_delay -clock [get_clocks pllclk_125] -clock_fall -min -add_delay -0.5 [get_ports {rgmii_txctl_0 rgmii_txd_0[*]}]
+set_output_delay -clock [get_clocks pllclk_125] -max 0.5 [get_ports {rgmii_txctl_1 rgmii_txd_1[*]}]
+set_output_delay -clock [get_clocks pllclk_125] -clock_fall -min -add_delay -0.5 [get_ports {rgmii_txctl_1 rgmii_txd_1[*]}]
+set_false_path -from [get_nets -hierarchical {*rst* *reset*}]
+set_false_path -from [get_ports {patgen_start resetn_i}]
+set_false_path -to [get_ports {LED_RED[*]}]
+set_false_path -from [get_nets *reset*]
+set_false_path -to [get_cells {inst[*].u_traffic_genchk/compare*}]
+#PLL false path
+ldc_set_attribute {USE_PRIMARY=FALSE} [get_nets u_tx_pll/lscc_pll_inst/clkout_testclk_o*]
+set_false_path -to [get_pins -hierarchical u_tx_pll/lscc_pll_inst/gen_ext_outclkdiv.u_pll.PLLC_MODE_inst/RESET]
+set_false_path -to [get_pins -hierarchical lscc_pll_inst/u_pll_init_bw/gen_bw_init.u_rst_n_sync/sync_reg*/CD]
+set_false_path -to [get_pins -hierarchical lscc_pll_inst/u_pll_init_bw/gen_bw_init.u_lock_sync/sync_reg*/D]
+set_false_path -from [get_pins u_tx_pll/lscc_pll_inst/u_pll_init_bw/gen_bw_init.en_usr_lmmi*/Q]
+set_false_path -from [get_clocks u_tx_pll/lscc_pll_inst/*clkout_testclk_o*]
+set_clock_uncertainty 0.01 [get_clocks pllclk_125]
+#FOR 100M and 10M use ONLY, to set false path to 1Gbps clock
+#set_false_path -from [get_clocks pllclk_125]
+#set_false_path -to [get_clocks pllclk_125 ]
+# RGMII TX output delay constraint
+# PHY receive clock and data in center-aligned
+# PHY has Tsu = 1ns and Th = 0.8ns
+# Max-Delay = trace-data(max) - trace-clock(min) + Tsu
+#           = 0 - 0 + 1 = 1ns
+# Min-Delay = trace-data(min) - trace-clock(max) - Th
+#           = 0 - 0 - 0.8 = -0.8ns
+#-clock [get_clocks o_RGMII_1_TXC]
+# RGMII RX input delay constraint
+# PHY is send clock and data in center-aligned
+# PHY has Tsu = 1.2ns and Th = 1.2ns
+# Max-Delay = TU/2 - Tsu = 2ns - 1.2ns = 0.8ns
+# Min-Delay = Th - TU/2 = 1.2ns - 2ns = -0.8ns
+#PHY is send clock and data in edge-aligned
+# PHY has Tskew += 0.5ns
+# Max-Delay = Tskew = 0.5ns
+# Min-Delay = -Tskew = -0.5ns
+#-clock [get_clocks rgmii_1_rx_clk_virt]

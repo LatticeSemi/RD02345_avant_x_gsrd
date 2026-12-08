@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<RadiantModule architecture="ap6a00b" date="2026 06 14 12:47:54" device="LAV-AT-X70" device_int="ap6a400c" display_module="Octal SPI Controller" display_vendor="latticesemi.com" family="LAV-AT" gen_platform="Propel" gen_platform_version="2025.2.0.2512111315" generator="ipgen" library="ip" module="octal_spi_controller" name="system_ospi_fc" operation="Industrial" package="LFG1156" package_int="LFG1156" partnumber="LAV-AT-X70-3LFG1156I" source_format="Verilog" speed="3" speed_int="3" vendor="latticesemi.com" version="1.4.0">
+ <Package>
+  <File modified="2026 06 14 12:47:53" name="rtl/system_ospi_fc_bb.v" type="black_box_verilog"/>
+  <File modified="2026 06 14 12:47:53" name="system_ospi_fc.cfg" type="cfg"/>
+  <File modified="2026 06 14 12:47:53" name="misc/system_ospi_fc_tmpl.v" type="template_verilog"/>
+  <File modified="2026 06 14 12:47:53" name="misc/system_ospi_fc_tmpl.vhd" type="template_vhdl"/>
+  <File modified="2026 06 14 12:47:54" name="rtl/system_ospi_fc.v" type="top_level_verilog"/>
+  <File modified="2026 06 14 12:47:54" name="constraints/system_ospi_fc.ldc" type="timing_constraints"/>
+  <File modified="2026 06 14 12:47:54" name="testbench/dut_params.v" type="dependency_file"/>
+  <File modified="2026 06 14 12:47:54" name="testbench/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 06 14 12:47:54" name="eval/dut_params.v" type="dependency_file"/>
+  <File modified="2026 06 14 12:47:54" name="eval/dut_inst.v" type="dependency_file"/>
+  <File modified="2026 06 14 12:47:54" name="component.xml" type="IP-XACT_component"/>
+  <File modified="2026 06 14 12:47:54" name="design.xml" type="IP-XACT_design"/>
+  <File modified="2026 05 18 02:41:20" name="testbench/tb_common.v" type="testbench_verilog"/>
+  <File modified="2026 05 18 02:41:20" name="testbench/tb_models.v" type="testbench_verilog"/>
+  <File modified="2026 05 18 02:41:20" name="testbench/tb_top.v" type="testbench_verilog"/>
+  <File modified="2026 05 18 02:41:20" name="testbench/tb_util_task.v" type="testbench_verilog"/>
+  <File modified="2026 06 14 07:17:54" name="eval/constraint.pdc" type="eval"/>
+  <File modified="2026 05 18 02:41:20" name="driver/octal_spi_controller.c" type="driver_source"/>
+  <File modified="2026 05 18 02:41:20" name="driver/octal_spi_controller.h" type="driver_header"/>
+ </Package>
+</RadiantModule>

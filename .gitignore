@@ -1,0 +1,56 @@
+## Top level files to be excluded
+/*
+!/docs
+!/fpga_*
+!/misc
+!/.gitignore
+!/.gitmodules
+!/.gitattributes
+!/LICENSE
+
+## Files inside [fpga_*/]
+/fpga_*/*
+!/fpga_*/radiant
+!/fpga_*/precompiled_file
+!/fpga_*/propelsdk
+/fpga_*/propelsdk/**/Debug/
+
+## Files inside [fpga_*/radiant/<project>]
+/fpga_*/radiant/.metadata
+/fpga_*/radiant/*/*
+!/fpga_*/radiant/*/*.rdf
+!/fpga_*/radiant/*/*.sty
+!/fpga_*/radiant/*/.socproject
+!/fpga_*/radiant/*/.project
+!/fpga_*/radiant/*/.settings
+!/fpga_*/radiant/*/.externalToolBuilders
+!/fpga_*/radiant/*/propelbld_*
+!/fpga_*/radiant/*/verification
+!/fpga_*/radiant/*/sge
+!/fpga_*/radiant/*/src
+!/fpga_*/radiant/*/*.pdc
+!/fpga_*/radiant/*/misc
+/fpga_*/radiant/*/verification/.lib
+/fpga_*/radiant/*/verification/sim
+/fpga_*/radiant/**/impl_1/
+
+## Files inside [fpga_*/radiant/<project>/propelbld_*]
+/fpga_*/radiant/*/propelbld_*/*
+!/fpga_*/radiant/*/propelbld_*/lib
+!/fpga_*/radiant/*/propelbld_*/Eda_Ext_TclFiles
+!/fpga_*/radiant/*/propelbld_*/*.sbx
+!/fpga_*/radiant/*/propelbld_*/*.v
+!/fpga_*/radiant/*/propelbld_*/*.sv
+!/fpga_*/radiant/*/propelbld_*/*.vhd
+!/fpga_*/radiant/*/propelbld_*/*.pdc
+
+## Files inside [misc/]
+/misc/*
+!/misc/custom_ip
+!/misc/software
+
+## Global unignore files
+!README.md
+!.gitignore
+!.gitkeep
+!/fpga_*/radiant/**/*.xcf

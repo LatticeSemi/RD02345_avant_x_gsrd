@@ -1,0 +1,20 @@
+##### For Certus-NX Versa Evaluation Board
+
+## PUSHBUTTON1 SW3 (pin G4), LED_0(pin B3), LED_1(pin A2)
+ldc_set_location -site {G4} [get_ports rstn_usr]
+ldc_set_location -site {B3} [get_ports test_fail]
+ldc_set_location -site {A2} [get_ports test_done]
+
+## Certus-NX 7-Segment LED will light with Blue color when the output is driven LOW
+ldc_set_location -site {G16} [get_ports seg_A]
+ldc_set_location -site {G14} [get_ports seg_B]
+ldc_set_location -site {G12} [get_ports seg_C]
+ldc_set_location -site {G11} [get_ports seg_D]
+ldc_set_location -site {E12} [get_ports seg_E]
+ldc_set_location -site {E10} [get_ports seg_F]
+ldc_set_location -site {E9} [get_ports seg_G]
+#ldc_set_location -site {F9} [get_ports k_dig1]
+
+
+set_max_delay -from [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_s2mm_cfg_addr/genblk1.din*.ff_inst/Q] -to [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_s2mm_cfg_addr/genblk1.dout*.ff_inst/DF] -datapath_only 5
+set_max_delay -from [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_mm2s_cfg_addr/genblk1.din*.ff_inst/Q] -to [get_pins */sgdmac_core_inst/sgdma_csr/genblk1.cc_mm2s_cfg_addr/genblk1.dout*.ff_inst/DF] -datapath_only 5

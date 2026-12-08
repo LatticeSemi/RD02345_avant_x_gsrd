@@ -1,0 +1,32 @@
+set device "LAV-AT-X70"
+set device_int "ap6a400c"
+set package "LFG1156"
+set package_int "LFG1156"
+set speed "3"
+set speed_int "3"
+set operation "Industrial"
+set family "LAV-AT"
+set architecture "ap6a00b"
+set partnumber "LAV-AT-X70-3LFG1156I"
+set WRAPPER_INST "sgdmac_core_inst"
+set DEVICE_FAMILY "LAV-AT"
+set XCLK_ENABLE "DISABLE"
+set CSR_ACCESS_INTF "APB"
+set AXI_DWIDTH 32
+set AXI_AWIDTH 32
+set AXI_ID_WIDTH 4
+set TDATA_WIDTH 8
+set TDEST_WIDTH 1
+set TID_WIDTH 1
+set FIFO_IMPLEMENTATION "EBR"
+set MM2S_FIFO_DEPTH 2048
+set S2MM_FIFO_DEPTH 2048
+set AXIL_DWIDTH 32
+set AXIL_AWIDTH 32
+set APB_DWIDTH 32
+set APB_AWIDTH 32
+set BD_DWIDTH 32
+set BD_AWIDTH 32
+
+
+
